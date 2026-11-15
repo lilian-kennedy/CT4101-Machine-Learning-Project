@@ -2,6 +2,7 @@
 
 **Project:** Using psychological factors, age, and hours played to predict League of Legends player rank  
 **Student ID:** 23392966
+**GitHub Repository:** [https://github.com/lilian-kennedy/CT4101-Machine-Learning-Project](https://github.com/lilian-kennedy/CT4101-Machine-Learning-Project)
 
 The checklist requirements is completed in the notebook
 
