@@ -1,17 +1,15 @@
-# Milestone 3 Rough Work
-Need to mention that folder format template was taken from adapted from AI too.
+# Milestone 3: Model Comparison
 
-Models: SVC, KNN
+**Project:** Using psychological factors, age, and hours played to predict League of Legends player rank  
+**Student ID:** 23392966
 
-svc: global linear boundry
-KNN: does local pattern help? NEED TO SCALE
+The checklist requirements is completed in the notebook
 
-Need to try capture non-linear patterns. Research models non-linear
+## References
 
-DecisionTreeClassifier?
-https://medium.com/data-science/decision-tree-classifier-explained-a-visual-guide-with-code-examples-for-beginners-7c863f06a71e
-https://scikit-learn.org/stable/modules/generated/sklearn.tree.DecisionTreeClassifier.html#sklearn.tree.DecisionTreeClassifier
+- [scikit-learn: Choosing the right estimator](https://scikit-learn.org/stable/machine_learning_map.html)
+- [scikit-learn: `DecisionTreeClassifier`](https://scikit-learn.org/stable/modules/generated/sklearn.tree.DecisionTreeClassifier.html)
+- [Medium: Decision tree classifier overview](https://medium.com/data-science/decision-tree-classifier-explained-a-visual-guide-with-code-examples-for-beginners-7c863f06a71e)
+- [Reddit: Choosing a machine-learning model](https://www.reddit.com/r/MLQuestions/comments/s36g2q/how_to_choose_a_machine_learning_model/)
 
-Sources for Milestone 3:
-https://www.reddit.com/r/MLQuestions/comments/s36g2q/how_to_choose_a_machine_learning_model/
-https://scikit-learn.org/stable/machine_learning_map.html
+The complete implementation and outputs are in [lol_rank_prediction_milestones_2_3.ipynb](lol_rank_prediction_milestones_2_3.ipynb).
