@@ -29,7 +29,7 @@ unzip filename.zip -d /path/to/destination
 
 Enter directory of folder
 ```
-cd -d /path/to/destination
+cd /path/to/destination
 
 ```
 
@@ -72,4 +72,4 @@ https://stackoverflow.com/questions/39724182/pandas-and-apply-function-to-match-
 https://stackoverflow.com/questions/11350770/filter-pandas-dataframe-by-substring-criteria
 https://stackoverflow.com/questions/67228468/pandas-dataframe-column-value-conversion-from-string-to-binary
 
-AI usage was in the form of google search AI overview. When writing up the setup instrictions, I googled `windows vs linux unzip .zip file`. Google outputted an AI overview as well as normal search results which I used to get the unzip command for Windows.
+AI usage was in the form of google search AI overview. When writing up the setup instrictions, I googled `windows vs linux unzip .zip file`. Google outputted an AI overview as well as normal search results which I used to get the unzip command for Windows. The project structure diagram was also adapted from a google AI overview output. 
