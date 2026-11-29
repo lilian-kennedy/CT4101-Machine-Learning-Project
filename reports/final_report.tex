@@ -58,15 +58,13 @@ function did not recognise were discarded, but I did sift through the disregarde
 include any responses that were clearly useful. The cleaned data sample contained 9,066 records. These records had full
 responses and all contained ranked players.
 Approximately 58\% of players were class 0 and 42\% were class 1. It should be
-noted that this describes the processed sample, and it does not accurately reflect the distribution of all league players.
-(citation should go later, in limitations
-section)
+noted that this describes the processed sample, and it does not accurately reflect the distribution of all League of Legends
+players.
 
 The predictor variables include the individual GAD anxiety items, the SWL life satisfaction responses and the SPIN social
 phobia items. The corresponding total scores are also included, as well as narcissism, age and hours played. This means that
-some psychological information is represented both by individual answers and by a total score. (limitation is discussed
-further in limitations
-section)
+some psychological information is represented both by individual answers and by a total score. This limitation is discussed
+further in the Limitations section.
 
 The sample is very likely not representative of the wider League of Legends player population since recruitment for the
 survey was done through online gaming communities. The processed sample has a significantly different player proportion to
@@ -139,8 +137,8 @@ used to fit the model. The average of the validation scores was taken and grid s
 using this same
 process.
 
-The SVC’s best cross validation macro F1 was 0.594 while the decision trees was 0.574. These results are for tuning, not the
-actual model performance (which is listed in section x [will have table of contents]). The settings that were selected for
+The SVC’s best cross validation macro F1 was 0.594 while the decision tree's was 0.574. These results are for tuning, not the
+actual model performance, which is listed in the Results section. The settings that were selected for
 the SVC was C=0.1 along with class\_weight='balanced'. Meanwhile, the tree had a max depth of 5, minimum samples leaf of one
 with a balanced class weight.
 
@@ -302,8 +300,10 @@ decision making predicts expertise in the MOBA esport, League of Legends', \text
 \url{https://doi.org/10.1177/21582440221142728}.
 
 \section{Assistance Declaration}
-Take assistance declarations from markdown checkpoints
-
-Maybe will use LaTeX? Might ask AI to generate LaTeX format for document and will paste in what is written here.
+This project used W3Schools, GeeksForGeeks, Stack Overflow, the Python documentation, and other sources listed in the
+milestone notes for learning and troubleshooting. A friend helped debug the code by discussing the problem with me. Gemini
+was consulted about handling misspellings in the player-rank data; its suggestion to use regular expressions informed the
+rank-mapping approach. Google AI Overview was used when checking commands for extracting a ZIP file and organising the
+project structure. GitHub Copilot was used to assist with editing proofreading this report and generating the LaTeX format.
 
 \end{document}
