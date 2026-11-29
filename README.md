@@ -37,7 +37,7 @@ In Jupyter, use **Kernel > Restart Kernel and Run All Cells**. The dataset is in
 - The workflow uses an 80/20 stratified train-test split with `random_state=42`.
 - Model tuning uses five-fold stratified cross-validation on the training set only.
 - Macro F1 is the main model-selection metric.
-- The held-out test set is used once for the final comparison.
+- The held-out test set not used for tuning. Was used to evaluate both untuned and tuned models, including the final comparison.
 
 To rebuild the PDF report:
 
