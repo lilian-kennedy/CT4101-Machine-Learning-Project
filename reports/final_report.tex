@@ -13,49 +13,133 @@
 \maketitle
 
 \section{Introduction \& Research Question}
-This project investigates whether self-reported psychological questionnaire responses can differentiate between a low ranked player and a high ranked player in the video game League of Legends. Player rank is a competitive measure related toF a player’s win rate over time, and is used in this project as a measure of player performance.
+This project investigates whether self-reported psychological questionnaire responses can differentiate between a low ranked
+player and a high ranked player in the video game League of Legends. Player rank is a competitive measure related toF a
+player’s win rate over time, and is used in this project as a measure of player
+performance.
 
-There is a lot of academic research on the video game “League of Legends” due to its significant mental demands as well as the social dynamics it introduces. Previous research has studied the relationship between gaming performance and cognitive characteristics such as mental adaptability and executive control (cite 1 and 2 here). These studies show there is a correlational relationship between certain psychological characteristics and player performance. This provoked me to research if a machine learning model could be used to predict player performance based on the correlation observed in these studies.
+There is a lot of academic research on the video game “League of Legends” due to its significant mental demands as well as
+the social dynamics it introduces. Previous research has studied the relationship between gaming performance and cognitive
+characteristics such as mental adaptability and executive control (cite 1 and 2 here). These studies show there is a
+correlational relationship between certain psychological characteristics and player performance. This provoked me to research
+if a machine learning model could be used to predict player performance based on the correlation observed in these
+studies.
 
-The dataset for this project measures different mental characteristics: anxiety, life satisfaction, social-phobia and narcissism. Since the dataset records different information compared to the studies mentioned, it should be noted that this project does not serve to test or contradict these studies. This is an investigation into whether publicly available survey data contains useful predictive information for a broad rank grouping.
+The dataset for this project measures different mental characteristics: anxiety, life satisfaction, social-phobia and
+narcissism. Since the dataset records different information compared to the studies mentioned, it should be noted that this
+project does not serve to test or contradict these studies. This is an investigation into whether publicly available survey
+data contains useful predictive information for a broad rank
+grouping.
 
-This project uses binary classification for predicting player rank. The model predicts one of two categories rather than exact rank. Bronze, silver and Gold are grouped into “Class 0” or “Lower Rank”, while Platinum, Diamond, Master, Grandmaster and Challenger are grouped as “Class 1” or “Higher rank". This is done in order to make the classification task more manageable.
+This project uses binary classification for predicting player rank. The model predicts one of two categories rather than
+exact rank. Bronze, silver and Gold are grouped into “Class 0” or “Lower Rank”, while Platinum, Diamond, Master, Grandmaster
+and Challenger are grouped as “Class 1” or “Higher rank". This is done in order to make the classification task more
+manageable.
 
-It should be noted that this project is about making a prediction based on data. This project does not show that certain psychological characteristics have a causational relationship with player rank or that rank has a specific mental outcome. This is an exploratory project into the usage of self-reported survey data being used to predict player rank.
+It should be noted that this project is about making a prediction based on data. This project does not show that certain
+psychological characteristics have a causational relationship with player rank or that rank has a specific mental outcome.
+This is an exploratory project into the usage of self-reported survey data being used to predict player
+rank.
 
 \section{Dataset Description}
-This project uses the “Gaming Habits and Psychological Well-Being” dataset. This is an international survey of gaming habits and mental characteristics available on the Open Science Framework (OSF) website (cite). The raw CSV it provides has 13,464 records with 55 columns. The dataset is under the Creative Commons Attribution 4.0 International licence (Cite). This licence allows sharing and modification on the condition that proper credit is given.
+This project uses the “Gaming Habits and Psychological Well-Being” dataset. This is an international survey of gaming habits
+and mental characteristics available on the Open Science Framework (OSF) website (cite). The raw CSV it provides has 13,464
+records with 55 columns. The dataset is under the Creative Commons Attribution 4.0 International licence (Cite). This licence
+allows sharing and modification on the condition that proper credit is
+given.
 
-Only surveyees who reported playing League of Legends were used for this project. The target variables were obtained from the “League” column which was in the format of a free-text entry. This was converted into “league\_binary” using python mapping. Class 0 represents lower ranking players, while class 1 represents higher ranking players. Responses that the mapping function did not recognise were discarded, but I did sift through the disregarded records and updated the mapping function to include any responses that were clearly useful. The cleaned data sample contained 9,066 records. These records had full responses and all contained ranked players. Approximately 58\% of players were class 0 and 42\% were class 1. It should be noted that this describes the processed sample, and it does not accurately reflect the distribution of all league players. (citation should go later, in limitations section)
+Only surveyees who reported playing League of Legends were used for this project. The target variables were obtained from the
+“League” column which was in the format of a free-text entry. This was converted into “league\_binary” using python mapping.
+Class 0 represents lower ranking players, while class 1 represents higher ranking players. Responses that the mapping
+function did not recognise were discarded, but I did sift through the disregarded records and updated the mapping function to
+include any responses that were clearly useful. The cleaned data sample contained 9,066 records. These records had full
+responses and all contained ranked players. Approximately 58\% of players were class 0 and 42\% were class 1. It should be
+noted that this describes the processed sample, and it does not accurately reflect the distribution of all league players.
+(citation should go later, in limitations
+section)
 
-The predictor variables include the individual GAD anxiety items, the SWL life satisfaction responses and the SPIN social phobia items. The corresponding total scores are also included, as well as narcissism, age and hours played. This means that some psychological information is represented both by individual answers and by a total score. (limitation is discussed further in limitations section)
+The predictor variables include the individual GAD anxiety items, the SWL life satisfaction responses and the SPIN social
+phobia items. The corresponding total scores are also included, as well as narcissism, age and hours played. This means that
+some psychological information is represented both by individual answers and by a total score. (limitation is discussed
+further in limitations
+section)
 
-The sample is very likely not representative of the wider League of Legends player population since recruitment for the survey was done through online gaming communities. The processed sample has a significantly different player proportion to the published rank-distribution estimates. The processed sample has 42\% high rank, while this population makes up around 10-15\% of the actual player population according to estimates [cite]. This should be noted and is further discussed in the limitations section
+The sample is very likely not representative of the wider League of Legends player population since recruitment for the
+survey was done through online gaming communities. The processed sample has a significantly different player proportion to
+the published rank-distribution estimates. The processed sample has 42\% high rank, while this population makes up around
+10-15\% of the actual player population according to estimates [cite]. This should be noted and is further discussed in the
+limitations
+section
 
 \section{Data Preparation}
-The data audit started by looking into the dataset’s dimensions, data types, missing values and numerical ranges. The raw dataset had 13,464 rows and 55 columns. It had 21,709 missing cells along all columns, The highestleague was empty, and the Unamed:0 and Zeitstempel (translation here) appears to be metadata. The hours column had an impossible value of 8,000 hours per week, which is impossible since there are only 168 hours in a week.
+The data audit started by looking into the dataset’s dimensions, data types, missing values and numerical ranges. The raw
+dataset had 13,464 rows and 55 columns. It had 21,709 missing cells along all columns, The highestleague was empty, and the
+Unamed:0 and Zeitstempel (translation here) appears to be metadata. The hours column had an impossible value of 8,000 hours
+per week, which is impossible since there are only 168 hours in a
+week.
 
-As seen in the project notebook, the respondents who reported playing League of Legends were filtered first. Then a text-mapping function was applied to standardise the free-text “League” responses. The recognised lower ranks mapped to 0, and the recognised higher ranks mapped to 1. Due to the precarious nature of free-text patterns, I went through all the discarded data to ensure no useful league entry was discarded due to it not being recognised.
+As seen in the project notebook, the respondents who reported playing League of Legends were filtered first. Then a
+text-mapping function was applied to standardise the free-text “League” responses. The recognised lower ranks mapped to 0,
+and the recognised higher ranks mapped to 1. Due to the precarious nature of free-text patterns, I went through all the
+discarded data to ensure no useful league entry was discarded due to it not being
+recognised.
 
-Responses reporting more than 112 hours per week were also excluded. While it is technically not the threshold of possibility, playing a video game 16 hours a day is the maximum reasonable threshold. Exact duplicates were removed as well as dropping irrelevant columns. Records with missing values were excluded too. This left 9,066 records remaining. The biases potentially introduced by this cleaning process are discussed further in the limitations section.
+Responses reporting more than 112 hours per week were also excluded. While it is technically not the threshold of
+possibility, playing a video game 16 hours a day is the maximum reasonable threshold. Exact duplicates were removed as well
+as dropping irrelevant columns. Records with missing values were excluded too. This left 9,066 records remaining. The biases
+potentially introduced by this cleaning process are discussed further in the limitations
+section.
 
-The cleaned data was split into training and test sets using an 80/20 split. Stratification kept the approximate same class proportions in both sets. The split used random\_state=42 so that the result is reproducible. This created 7,252 training records and 1,814 test records. Out of the training records, x were high rank players and y were low rank players. Out of the test records, 1,047 were lower-ranked players and 767 were higher-ranked players.
+The cleaned data was split into training and test sets using an 80/20 split. Stratification kept the approximate same class
+proportions in both sets. The split used random\_state=42 so that the result is reproducible. This created 7,252 training
+records and 1,814 test records. Out of the training records, x were high rank players and y were low rank players. Out of the
+test records, 1,047 were lower-ranked players and 767 were higher-ranked
+players.
 
 \section{Evaluation Method}
-Macro F1 was the main model-selection metric since it gives equal weighting to performance on both classes. Accuracy alone isn’t sufficient for analysis since it can look good when a model is just predicting the majority class. The final test ser was kept separate from tuning and was used to compare the two models.. The tuning for both the models was done exclusively on the training set in order to ensure that the comparison to the baseline and models was fair and accurate.
+Macro F1 was the main model-selection metric since it gives equal weighting to performance on both classes. Accuracy alone
+isn’t sufficient for analysis since it can look good when a model is just predicting the majority class. The final test ser
+was kept separate from tuning and was used to compare the two models.. The tuning for both the models was done exclusively on
+the training set in order to ensure that the comparison to the baseline and models was fair and
+accurate.
 
-Final performance was measured using multiple metrics since looking at one metric alone can be inaccurate. The metrics used were accuracy, class1 precision, class 1 recall, class 1 F1, macro F1 and ROC\_AUC. Class 1 was selected since it is the minority class, and I wanted to prevent rewarding the model to just predict the majority class. Precision measures how often a high rank prediction is correct. Recall tells you how many of high ranked players were correctly identified (eg. high rank could be mistaken for a low rank). F1 score is the harmonic mean of precision and recall. Macro F1 measures this across bt=ot classes. ROC-AUC is how well a model can separate the classes across the possible thresholds. The normalised confusion matrices were used to compare the proportion of the classes being identified correctly and incorrectly.
+Final performance was measured using multiple metrics since looking at one metric alone can be inaccurate. The metrics used
+were accuracy, class1 precision, class 1 recall, class 1 F1, macro F1 and ROC\_AUC. Class 1 was selected since it is the
+minority class, and I wanted to prevent rewarding the model to just predict the majority class. Precision measures how often
+a high rank prediction is correct. Recall tells you how many of high ranked players were correctly identified (eg. high rank
+could be mistaken for a low rank). F1 score is the harmonic mean of precision and recall. Macro F1 measures this across bt=ot
+classes. ROC-AUC is how well a model can separate the classes across the possible thresholds. The normalised confusion
+matrices were used to compare the proportion of the classes being identified correctly and
+incorrectly.
 
-The test set contained around 1,047 class 0 (lower-ranked) players and 767 class 1 (higher-ranked) players. The results from the test set are recorded separated from the cross validation sources. They serve different purposes, so they should be separate. Cross validation was used to tune the model settings, while the test data was used for the final model performance comparison.
+The test set contained around 1,047 class 0 (lower-ranked) players and 767 class 1 (higher-ranked) players. The results from
+the test set are recorded separated from the cross validation sources. They serve different purposes, so they should be
+separate. Cross validation was used to tune the model settings, while the test data was used for the final model performance
+comparison.
 
 \section{Models \& Tuning}
-Three classifiers were compared in this project. The majority-class baseline always predicts the most common class and ignores all the predictor values in the training data. This gives us a reference point for comparison.  A model must perform better than this baseline in order to show that the input features gave some predictive information to predict the class.
+Three classifiers were compared in this project. The majority-class baseline always predicts the most common class and
+ignores all the predictor values in the training data. This gives us a reference point for comparison.  A model must perform
+better than this baseline in order to show that the input features gave some predictive information to predict the
+class.
 
-The two learned models that were used in this project were a Linear Support Vector Classifier (SVC) and a decision tree. SVC separates classes using a decision boundary(cite). The Decision Tree recursively splits the data into subsets in order to follow a flow chart(cite). Both models are supervised machine learning models. These models were selected in order to capture linear and non-linear predictor relationships within the data.
+The two learned models that were used in this project were a Linear Support Vector Classifier (SVC) and a decision tree. SVC
+separates classes using a decision boundary(cite). The Decision Tree recursively splits the data into subsets in order to
+follow a flow chart(cite). Both models are supervised machine learning models. These models were selected in order to capture
+linear and non-linear predictor relationships within the
+data.
 
-The model settings were selected using five-fold stratified cross-validation on the training data. This process divided the data into equal parts with similar class proportionality. Each part was used once for validation while the other parts were used to fit the model. The average of the validation scores was taken and grid search tested the specified model settings using this same process.
+The model settings were selected using five-fold stratified cross-validation on the training data. This process divided the
+data into equal parts with similar class proportionality. Each part was used once for validation while the other parts were
+used to fit the model. The average of the validation scores was taken and grid search tested the specified model settings
+using this same
+process.
 
-The SVC’s best cross validation macro F1 was 0.594 while the decision trees was 0.574. These results are for tuning, not the actual model performance (which is listed in section x [will have table of contents]). The settings that were selected for the SVC was c=0.1 along with class\_weights=’balanced’. Meanwhile, the tree had a max depth of 5, simimum sample leaf of one with a balanced weight class.
+The SVC’s best cross validation macro F1 was 0.594 while the decision trees was 0.574. These results are for tuning, not the
+actual model performance (which is listed in section x [will have table of contents]). The settings that were selected for
+the SVC was c=0.1 along with class\_weights=’balanced’. Meanwhile, the tree had a max depth of 5, simimum sample leaf of one
+with a balanced weight
+class.
 
 \section{Results}
 Table 1 reports the results of the test set. The cross validation scores used for tuning are reported above.
@@ -66,7 +150,9 @@ Table 1 reports the results of the test set. The cross validation scores used fo
 \small
 \begin{tabularx}{\textwidth}{@{}Xrrrrrr@{}}
 \toprule
-Model & Accuracy & \shortstack{Class 1\\precision} & \shortstack{Class 1\\recall} & \shortstack{Class 1\\F1} & \shortstack{Macro\\F1} & ROC-AUC \\
+Model & Accuracy & \shortstack{Class 1\\precision} & \shortstack{Class 1\\recall} & \shortstack{Class 1\\F1} &
+\shortstack{Macro\\F1} & ROC-AUC
+\\
 \midrule
 Majority BAseline & 0.577 & 0 & 0 & 0 & 0.366 & 0.5 \\
 Tuned Linear SVC & 0.594 & 0.518 & 0.549 & 0.533 & 0.587 & 0.636 \\
@@ -77,22 +163,46 @@ Tuned Decision Tree & 0.596 & 0.522 & 0.536 & 0.529 & 0.588 & 0.622 \\
 
 The SVC gains 1.7 percentage points over the baseline while the tree gains 1.9 percentage points over the baseline.
 
-The decision tree had the highest accuracy and macro F1, while the SVC model had a higher ROC-AUC. It should be noted that the difference between the macro F1 of the models was minimal, with a difference of only 0.001. This means the difference is far too small to endorse that one model performs better than the other. Both models made a substantial improvement on the baselines’d macro F1. The ROC\_AUC scores of both models show a rather limited ability to tell the difference between the two rank groups.
+The decision tree had the highest accuracy and macro F1, while the SVC model had a higher ROC-AUC. It should be noted that
+the difference between the macro F1 of the models was minimal, with a difference of only 0.001. This means the difference is
+far too small to endorse that one model performs better than the other. Both models made a substantial improvement on the
+baselines’d macro F1. The ROC\_AUC scores of both models show a rather limited ability to tell the difference between the two
+rank
+groups.
 
-The confusion matrix shows that the baseline accuracy percentage comes from only predicting the majority class. This demonstrates why accuracy is not a sufficient metric alone for measuring machine learning model performance.
+The confusion matrix shows that the baseline accuracy percentage comes from only predicting the majority class. This
+demonstrates why accuracy is not a sufficient metric alone for measuring machine learning model
+performance.
 
-During tuning, the five fold cross-validation was used to approximate how each model performed along different sections of the training data. The SVC settings which were selected achieved a mean macro F1 of 0.594 with a standard deviation of 0.008. The decision tree settings which were selected had a mean macro F1 of 0.574 with a standard deviation of 0.012. The standard deviations show how much the scores varied across the 5 folds.
+During tuning, the five fold cross-validation was used to approximate how each model performed along different sections of
+the training data. The SVC settings which were selected achieved a mean macro F1 of 0.594 with a standard deviation of 0.008.
+The decision tree settings which were selected had a mean macro F1 of 0.574 with a standard deviation of 0.012. The standard
+deviations show how much the scores varied across the 5
+folds.
 
-On the test set,. The tuned models had a macro F1 score of 0.587 for the SVC and 0.588 for the decision tree. This is a significant improvement from the baseline value of 0.366. This increase reflects that the learned models did manage to identify some higher rank players while the baseline got none. The difference of 0.001 between the two leaned models is tiny, which suggests there is not enough evidence to evaluate if one model outperformed another
+On the test set,. The tuned models had a macro F1 score of 0.587 for the SVC and 0.588 for the decision tree. This is a
+significant improvement from the baseline value of 0.366. This increase reflects that the learned models did manage to
+identify some higher rank players while the baseline got none. The difference of 0.001 between the two leaned models is tiny,
+which suggests there is not enough evidence to evaluate if one model outperformed
+another
 
 \section{Error Analysis}
-Both of the tuned leaned models are better at identifying lower-rank players than higher-rank players. The SVC identifies around 63\% of the class 0 players and 55\% of class 1 players.  The decision tree identifies around 64\% of class 0 players and 54\% of class 1 players. This means they miss around 45\% and 46\% respectively of high ranking players. The models also unsuccessfully label approximately 37\% and 36\% of the low rank players as high rank.
+Both of the tuned leaned models are better at identifying lower-rank players than higher-rank players. The SVC identifies
+around 63\% of the class 0 players and 55\% of class 1 players.  The decision tree identifies around 64\% of class 0 players
+and 54\% of class 1 players. This means they miss around 45\% and 46\% respectively of high ranking players. The models also
+unsuccessfully label approximately 37\% and 36\% of the low rank players as high
+rank.
 
-Each model has minor advantages and disadvantages. While the SVC has a slightly higher recall for class 1 players, the decision tree has a bit higher recall for the class 0 players. This data shows that neither model performs consistently better across all metrics.
+Each model has minor advantages and disadvantages. While the SVC has a slightly higher recall for class 1 players, the
+decision tree has a bit higher recall for the class 0 players. This data shows that neither model performs consistently
+better across all
+metrics.
 
 Decision tree classification error rate:
 
-To investigate if errors different across player ranks, the tuned decision tree’s predictions were examined on the test set. The error rate is the proportion of players in each tirer whos predicted binary class was incorrect
+To investigate if errors different across player ranks, the tuned decision tree’s predictions were examined on the test set.
+The error rate is the proportion of players in each tirer whos predicted binary class was
+incorrect
 
 \begin{center}
 \begin{tabular}{lrr}
@@ -108,35 +218,71 @@ Diamond and Above & 300 & 41\% \\
 \end{tabular}
 \end{center}
 
-The decision tree made the largest proportion of errors for Platinum players, wrongfully predicting around half of them as lower ranked players. Among the lower rankings, the error rate was the highest for Gold players. It should be noted that these ranks sit on either side of the boundary used to create the binary target. It should be noted that since the error rate for Gold was lower than Platinum or Diamond and above, this means it cannot be established that the errors are more concentrated only near the decision boundary.
+The decision tree made the largest proportion of errors for Platinum players, wrongfully predicting around half of them as
+lower ranked players. Among the lower rankings, the error rate was the highest for Gold players. It should be noted that
+these ranks sit on either side of the boundary used to create the binary target. It should be noted that since the error rate
+for Gold was lower than Platinum or Diamond and above, this means it cannot be established that the errors are more
+concentrated only near the decision
+boundary.
 
 \section{Limitations}
-This project has several significant limitations. The data was self-reported so the participants' responses may not be completely accurate. Rank is also not a perfect measure of gaming performance since it reflects the outcome of competitive matches, which is influenced by variables outside of a player's gaming ability.
+This project has several significant limitations. The data was self-reported so the participants' responses may not be
+completely accurate. Rank is also not a perfect measure of gaming performance since it reflects the outcome of competitive
+matches, which is influenced by variables outside of a player's gaming
+ability.
 
-Participants were recruited through online gaming communities to participate in the survey. This means that the processed sample may not be representative of the wider League of Legends player population
+Participants were recruited through online gaming communities to participate in the survey. This means that the processed
+sample may not be representative of the wider League of Legends player
+population
 
-Talk about how maybe the psychological variables in this dataset may not correlate to player performance like the ones studied in the citations
+Talk about how maybe the psychological variables in this dataset may not correlate to player performance like the ones
+studied in the
+citations
 
-Redundancy of psychological information means that model fitting might have effected the model fitting and makes individual feature effects harder to interpret. If I had more time I would experiment by removing the individual responses and just use the total score to see if this helps reduce the curse of dimensionality and helps the model performance.
+Redundancy of psychological information means that model fitting might have effected the model fitting and makes individual
+feature effects harder to interpret. If I had more time I would experiment by removing the individual responses and just use
+the total score to see if this helps reduce the curse of dimensionality and helps the model
+performance.
 
-The process of removing incomplete records simplifies the task and ensures that all model inputs are complete, but this also might introduce bias to the simple since people who skipped questions might differ in rank or psychological responses. This report should only be considered to apply to the complete records which were collected and kept for usage by the model, and not all surveyed players.
+The process of removing incomplete records simplifies the task and ensures that all model inputs are complete, but this also
+might introduce bias to the simple since people who skipped questions might differ in rank or psychological responses. This
+report should only be considered to apply to the complete records which were collected and kept for usage by the model, and
+not all surveyed
+players.
 
 \section{Responsible Use}
-The goal of this project was to investigate predictive results. This does not establish a causational relationship between psychological traits and rank, and vice versa. This is intended as an academic exploration of a publicly available anonymous survey dataset. This model should never be used to profile players or used as a mental health screening tool. This could lead to stigmatisation of certain characteristics and lead to discriminatory decisions
+The goal of this project was to investigate predictive results. This does not establish a causational relationship between
+psychological traits and rank, and vice versa. This is intended as an academic exploration of a publicly available anonymous
+survey dataset. This model should never be used to profile players or used as a mental health screening tool. This could lead
+to stigmatisation of certain characteristics and lead to discriminatory
+decisions
 
 \section{Conclusion}
-This project investigated if survey-based psychological measures, weekly gaming hours and age could be used to tell the difference between lower-ranked and higher-ranked League of Legends players.
+This project investigated if survey-based psychological measures, weekly gaming hours and age could be used to tell the
+difference between lower-ranked and higher-ranked League of Legends
+players.
 
-The learned models (SVC and decision tree) improved macro F1 significantly (from 0.366 to approx 0.587). However, this increase is mainly because the baseline never identified the minority class. The gain is small for accuracy (around 2\%). Their results were nearly identical and their ROC-AUC metrics showed minimal separation. This suggests that the processed sample features might contain very minor predictive information for player rank, but it is not sufficient to be considered a reliable predictor of player rank.
+The learned models (SVC and decision tree) improved macro F1 significantly (from 0.366 to approx 0.587). However, this
+increase is mainly because the baseline never identified the minority class. The gain is small for accuracy (around 2\%).
+Their results were nearly identical and their ROC-AUC metrics showed minimal separation. This suggests that the processed
+sample features might contain very minor predictive information for player rank, but it is not sufficient to be considered a
+reliable predictor of player
+rank.
 
-The baseline having a high accuracy percentage shows why this metric alone is not a sufficient measure due to its zero recall for the higher-rank class. I suspect the poor performance of this model was due to the fact the psychological measures are not the same as in the studies
+The baseline having a high accuracy percentage shows why this metric alone is not a sufficient measure due to its zero recall
+for the higher-rank class. I suspect the poor performance of this model was due to the fact the psychological measures are
+not the same as in the
+studies
 
 \section{References}
 Cite directly used studies here with harvard method  (mydotlib copy paste)
 
 \noindent Citation 1: \url{https://journals.sagepub.com/doi/full/10.1177/21582440221142728}
 
-\noindent Citation 2: \url{https://www.sciencedirect.com/science/article/pii/S0001691819303415?casa_token=KhJNmxCAX2EAAAAA:bjhDqgH3he5nb6IgiIZEa1X2GjwV0gbzD0ka2zFKpaeEcyWoJe-If4EYvBnifxrGGqPJRzDw}
+\noindent Citation 2: \href{https://www.sciencedirect.com/science/article/pii/S0001691819303415?%
+casa_token=KhJNmxCAX2EAAAAA:bjhDqgH3he5nb6IgiIZEa1X2GjwV0gbzD0ka2zFKpaeEcyWoJe-If4EYvBnifxrGGqPJRzDw}{%
+\nolinkurl{https://www.sciencedirect.com/science/article/pii/S0001691819303415?}%
+\nolinkurl{casa_token=KhJNmxCAX2EAAAAA:bjhDqgH3he5nb6IgiIZEa1X2GjwV0gbzD0ka2zFKpaeEcyWoJe-If4EYvBnifxrGGqPJRzDw}}
 
 \noindent Citation 3: \url{https://osf.io/vnbxk/overview}
 
