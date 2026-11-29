@@ -53,7 +53,8 @@ Only surveyees who reported playing League of Legends were used for this project
 Class 0 represents lower ranking players, while class 1 represents higher ranking players. Responses that the mapping
 function did not recognise were discarded, but I did sift through the disregarded records and updated the mapping function to
 include any responses that were clearly useful. The cleaned data sample contained 9,066 records. These records had full
-responses and all contained ranked players. Approximately 58\% of players were class 0 and 42\% were class 1. It should be
+responses and all contained ranked players.
+Approximately 58\% of players were class 0 and 42\% were class 1. It should be
 noted that this describes the processed sample, and it does not accurately reflect the distribution of all league players.
 (citation should go later, in limitations
 section)
@@ -92,8 +93,9 @@ section.
 
 The cleaned data was split into training and test sets using an 80/20 split. Stratification kept the approximate same class
 proportions in both sets. The split used random\_state=42 so that the result is reproducible. This created 7,252 training
-records and 1,814 test records. Out of the training records, x were high rank players and y were low rank players. Out of the
-test records, 1,047 were lower-ranked players and 767 were higher-ranked
+records and 1,814 test records. Out of the training records, 3,068 were
+high-rank players and 4,184 were low-rank players. Out of the test records,
+1,047 were lower-ranked players and 767 were higher-ranked
 players.
 
 \section{Evaluation Method}
