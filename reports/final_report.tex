@@ -101,8 +101,8 @@ and the recognised higher ranks mapped to 1. Due to the precarious nature of fre
 discarded data to ensure no useful league entry was discarded due to it not being
 recognised.
 
-Responses reporting more than 112 hours per week were also excluded. While it is technically not the threshold of
-possibility, playing a video game 16 hours a day is the maximum reasonable threshold. Exact duplicates were removed as well
+Responses reporting more than 112 hours per week were also excluded. This wass realistic threshold equal to
+16 hours per day, rather than limit on what is technically possible. Exact duplicates were removed as well
 as dropping irrelevant columns. Records with missing values were excluded too. This left 9,066 records remaining. The biases
 potentially introduced by this cleaning process are discussed further in the limitations
 section.
@@ -196,7 +196,7 @@ deviations show how much the scores varied across the 5
 folds.
 
 On the test set, the tuned models had a macro F1 score of 0.587 for the SVC and 0.588 for the decision tree. This is a
-significant improvement from the baseline value of 0.366. This increase reflects that the learned models did manage to
+substantial numerical improvement from the baseline value of 0.366. This increase reflects that the learned models did manage to
 identify some higher-rank players while the baseline got none. The difference of 0.001 between the two learned models is tiny,
 which suggests there is not enough evidence to evaluate if one model outperformed
 another
@@ -272,13 +272,12 @@ this project. Since the dataset variables differ from the ones used in the studi
 directly comparable. If public data containing the same cognitive measures were available, the model might produce stronger 
 results.
 
-Redundancy of psychological information means that model fitting might have affected the model fitting and makes individual
-feature effects harder to interpret. If I had more time I would experiment by removing the individual responses and just use
-the total score to see if this helps reduce the curse of dimensionality and helps the model
-performance.
+Including both individual psychological responses and their total scores creates redundant information and makes individual
+feature effects harder to interpret. If I had more time I would experiment by removing the individual responses and using
+only the total scores to see if reduce the number of features changes model performance.
 
 The process of removing incomplete records simplifies the task and ensures that all model inputs are complete, but this also
-might introduce bias to the simple since people who skipped questions might differ in rank or psychological responses. This
+might introduce bias to the sample since people who skipped questions might differ in rank or psychological responses. This
 report should only be considered to apply to the complete records which were collected and kept for usage by the model, and
 not all surveyed
 players.
@@ -295,7 +294,7 @@ This project investigated if survey-based psychological measures, weekly gaming 
 difference between lower-ranked and higher-ranked League of Legends
 players.
 
-The learned models (SVC and decision tree) improved macro F1 significantly (from 0.366 to approx 0.587). However, this
+The learned models (SVC and decision tree) substantially improved macro F1 numerically (from 0.366 to approx 0.587). However, this
 increase is mainly because the baseline never identified the minority class. The gain is small for accuracy (around 2\%).
 Their results were nearly identical and their ROC-AUC metrics showed minimal separation. This suggests that the processed
 sample features might contain very minor predictive information for player rank, but it is not sufficient to be considered a
