@@ -117,9 +117,8 @@ players.
 \section{Evaluation Method}
 Macro F1 was the main model-selection metric since it gives equal weighting to performance on both classes. Accuracy alone
 isn’t sufficient for analysis since it can look good when a model is just predicting the majority class. The final test set
-was kept separate from tuning and was used to compare the two models. The tuning for both models was done exclusively on
-the training set in order to ensure that the comparison to the baseline and models was fair and
-accurate.
+was kept separate from tuning and was used to compare the two models. The notebook also evaluates untuned models on the
+same test set. The tuning for both models was done only on the training set using cross-validation.
 
 Final performance was measured using multiple metrics since looking at one metric alone can be inaccurate. The metrics used
 were accuracy, class 1 precision, class 1 recall, class 1 F1, macro F1 and ROC\_AUC. Class 1 was selected since it is the
