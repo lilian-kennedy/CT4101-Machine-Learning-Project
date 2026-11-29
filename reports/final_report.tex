@@ -4,6 +4,7 @@
 \usepackage{tabularx}
 \usepackage{hyperref}
 \usepackage{xurl}
+\usepackage{graphicx}
 
 \title{CT4101 Machine Learning Project}
 \author{Student ID: 23392966}
@@ -194,6 +195,16 @@ and 54\% of class 1 players. This means they miss around 45\% and 46\% respectiv
 unsuccessfully label approximately 37\% and 36\% of the low rank players as high
 rank.
 
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/figure_1.png}
+\caption{Normalised confusion matrices for the baseline, tuned LinearSVC and tuned decision tree on the held-out test set.}
+\label{fig:confusion-matrices}
+\end{figure}
+
+Figure~\ref{fig:confusion-matrices} shows that both learned models identify lower-ranked players more reliably than
+higher-ranked players.
+
 Each model has minor advantages and disadvantages. While the SVC has a slightly higher recall for class 1 players, the
 decision tree has a bit higher recall for the class 0 players. This data shows that neither model performs consistently
 better across all
@@ -218,6 +229,13 @@ Diamond and Above & 300 & 41\% \\
 \bottomrule
 \end{tabular}
 \end{center}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/figure_2.png}
+\caption{Decision-tree classification error rate by reported rank tier on the test set.}
+\label{fig:tier-errors}
+\end{figure}
 
 The decision tree made the largest proportion of errors for Platinum players, wrongfully predicting around half of them as
 lower ranked players. Among the lower rankings, the error rate was the highest for Gold players. It should be noted that
