@@ -16,7 +16,7 @@
 
 \section{Introduction \& Research Question}
 This project investigates whether self-reported psychological questionnaire responses can differentiate between a low ranked
-player and a high ranked player in the video game League of Legends. Player rank is a competitive measure related toF a
+player and a high ranked player in the video game League of Legends. Player rank is a competitive measure related to a
 player’s win rate over time, and is used in this project as a measure of player
 performance.
 
@@ -40,7 +40,7 @@ and Challenger are grouped as “Class 1” or “Higher rank". This is done in 
 manageable.
 
 It should be noted that this project is about making a prediction based on data. This project does not show that certain
-psychological characteristics have a causational relationship with player rank or that rank has a specific mental outcome.
+psychological characteristics have a causal relationship with player rank or that rank has a specific mental outcome.
 This is an exploratory project into the usage of self-reported survey data being used to predict player
 rank.
 
@@ -52,7 +52,7 @@ licence (Creative Commons, 2013). This licence allows sharing and modification o
 given.
 
 Only surveyees who reported playing League of Legends were used for this project. The target variables were obtained from the
-“League” column which was in the format of a free-text entry. This was converted into “league\_binary” using python mapping.
+“League” column which was in the format of a free-text entry. This was converted into “league\_binary” using Python mapping.
 Class 0 represents lower ranking players, while class 1 represents higher ranking players. Responses that the mapping
 function did not recognise were discarded, but I did sift through the disregarded records and updated the mapping function to
 include any responses that were clearly useful. The cleaned data sample contained 9,066 records. These records had full
@@ -77,8 +77,8 @@ section
 
 \section{Data Preparation}
 The data audit started by looking into the dataset’s dimensions, data types, missing values and numerical ranges. The raw
-dataset had 13,464 rows and 55 columns. It had 21,709 missing cells along all columns, The highestleague was empty, and the
-Unamed:0 and Zeitstempel (translation here) appears to be metadata. The hours column had an impossible value of 8,000 hours
+dataset had 13,464 rows and 55 columns. It had 21,709 missing cells across all columns. The `highestleague` column was empty,
+and `Unnamed: 0` and `Zeitstempel` appeared to be metadata. The hours column had an impossible value of 8,000 hours
 per week, which is impossible since there are only 168 hours in a
 week.
 
@@ -103,16 +103,16 @@ players.
 
 \section{Evaluation Method}
 Macro F1 was the main model-selection metric since it gives equal weighting to performance on both classes. Accuracy alone
-isn’t sufficient for analysis since it can look good when a model is just predicting the majority class. The final test ser
-was kept separate from tuning and was used to compare the two models.. The tuning for both the models was done exclusively on
+isn’t sufficient for analysis since it can look good when a model is just predicting the majority class. The final test set
+was kept separate from tuning and was used to compare the two models. The tuning for both models was done exclusively on
 the training set in order to ensure that the comparison to the baseline and models was fair and
 accurate.
 
 Final performance was measured using multiple metrics since looking at one metric alone can be inaccurate. The metrics used
-were accuracy, class1 precision, class 1 recall, class 1 F1, macro F1 and ROC\_AUC. Class 1 was selected since it is the
+were accuracy, class 1 precision, class 1 recall, class 1 F1, macro F1 and ROC\_AUC. Class 1 was selected since it is the
 minority class, and I wanted to prevent rewarding the model to just predict the majority class. Precision measures how often
-a high rank prediction is correct. Recall tells you how many of high ranked players were correctly identified (eg. high rank
-could be mistaken for a low rank). F1 score is the harmonic mean of precision and recall. Macro F1 measures this across bt=ot
+a high rank prediction is correct. Recall tells you how many high-ranked players were correctly identified (e.g. high rank
+could be mistaken for low rank). F1 score is the harmonic mean of precision and recall. Macro F1 measures this across both
 classes. ROC-AUC is how well a model can separate the classes across the possible thresholds. The normalised confusion
 matrices were used to compare the proportion of the classes being identified correctly and
 incorrectly.
@@ -141,9 +141,8 @@ process.
 
 The SVC’s best cross validation macro F1 was 0.594 while the decision trees was 0.574. These results are for tuning, not the
 actual model performance (which is listed in section x [will have table of contents]). The settings that were selected for
-the SVC was c=0.1 along with class\_weights=’balanced’. Meanwhile, the tree had a max depth of 5, simimum sample leaf of one
-with a balanced weight
-class.
+the SVC was C=0.1 along with class\_weight='balanced'. Meanwhile, the tree had a max depth of 5, minimum samples leaf of one
+with a balanced class weight.
 
 \section{Results}
 Table 1 reports the results of the test set. The cross validation scores used for tuning are reported above.
@@ -158,7 +157,7 @@ Model & Accuracy & \shortstack{Class 1\\precision} & \shortstack{Class 1\\recall
 \shortstack{Macro\\F1} & ROC-AUC
 \\
 \midrule
-Majority BAseline & 0.577 & 0 & 0 & 0 & 0.366 & 0.5 \\
+Majority Baseline & 0.577 & 0 & 0 & 0 & 0.366 & 0.5 \\
 Tuned Linear SVC & 0.594 & 0.518 & 0.549 & 0.533 & 0.587 & 0.636 \\
 Tuned Decision Tree & 0.596 & 0.522 & 0.536 & 0.529 & 0.588 & 0.622 \\
 \bottomrule
@@ -170,7 +169,7 @@ The SVC gains 1.7 percentage points over the baseline while the tree gains 1.9 p
 The decision tree had the highest accuracy and macro F1, while the SVC model had a higher ROC-AUC. It should be noted that
 the difference between the macro F1 of the models was minimal, with a difference of only 0.001. This means the difference is
 far too small to endorse that one model performs better than the other. Both models made a substantial improvement on the
-baselines’d macro F1. The ROC\_AUC scores of both models show a rather limited ability to tell the difference between the two
+baseline's macro F1. The ROC\_AUC scores of both models show a rather limited ability to tell the difference between the two
 rank
 groups.
 
@@ -184,14 +183,14 @@ The decision tree settings which were selected had a mean macro F1 of 0.574 with
 deviations show how much the scores varied across the 5
 folds.
 
-On the test set,. The tuned models had a macro F1 score of 0.587 for the SVC and 0.588 for the decision tree. This is a
+On the test set, the tuned models had a macro F1 score of 0.587 for the SVC and 0.588 for the decision tree. This is a
 significant improvement from the baseline value of 0.366. This increase reflects that the learned models did manage to
-identify some higher rank players while the baseline got none. The difference of 0.001 between the two leaned models is tiny,
+identify some higher-rank players while the baseline got none. The difference of 0.001 between the two learned models is tiny,
 which suggests there is not enough evidence to evaluate if one model outperformed
 another
 
 \section{Error Analysis}
-Both of the tuned leaned models are better at identifying lower-rank players than higher-rank players. The SVC identifies
+Both of the tuned learned models are better at identifying lower-rank players than higher-rank players. The SVC identifies
 around 63\% of the class 0 players and 55\% of class 1 players.  The decision tree identifies around 64\% of class 0 players
 and 54\% of class 1 players. This means they miss around 45\% and 46\% respectively of high ranking players. The models also
 unsuccessfully label approximately 37\% and 36\% of the low rank players as high
@@ -205,13 +204,13 @@ metrics.
 Decision tree classification error rate:
 
 To investigate if errors different across player ranks, the tuned decision tree’s predictions were examined on the test set.
-The error rate is the proportion of players in each tirer whos predicted binary class was
+The error rate is the proportion of players in each tier whose predicted binary class was
 incorrect
 
 \begin{center}
 \begin{tabular}{lrr}
 \toprule
-Reported Tier & Test Set PLayers & Error rate \\
+Reported Tier & Test Set Players & Error rate \\
 \midrule
 Bronze & 97 & 34\% \\
 Silver & 386 & 32.9\% \\
@@ -243,7 +242,7 @@ Talk about how maybe the psychological variables in this dataset may not correla
 studied in the
 citations
 
-Redundancy of psychological information means that model fitting might have effected the model fitting and makes individual
+Redundancy of psychological information means that model fitting might have affected the model fitting and makes individual
 feature effects harder to interpret. If I had more time I would experiment by removing the individual responses and just use
 the total score to see if this helps reduce the curse of dimensionality and helps the model
 performance.
@@ -255,7 +254,7 @@ not all surveyed
 players.
 
 \section{Responsible Use}
-The goal of this project was to investigate predictive results. This does not establish a causational relationship between
+The goal of this project was to investigate predictive results. This does not establish a causal relationship between
 psychological traits and rank, and vice versa. This is intended as an academic exploration of a publicly available anonymous
 survey dataset. This model should never be used to profile players or used as a mental health screening tool. This could lead
 to stigmatisation of certain characteristics and lead to discriminatory
