@@ -13,6 +13,8 @@ The task is binary classification:
 
 ## Running Project
 
+Notebook ran with Python 3.14.10.
+
 Run the complete workflow with Python and Jupyter:
 
 ```bash
