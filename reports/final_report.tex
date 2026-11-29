@@ -22,8 +22,9 @@ performance.
 
 There is a lot of academic research on the video game “League of Legends” due to its significant mental demands as well as
 the social dynamics it introduces. Previous research has studied the relationship between gaming performance and cognitive
-characteristics such as mental adaptability and executive control (cite 1 and 2 here). These studies show there is a
-correlational relationship between certain psychological characteristics and player performance. This provoked me to research
+characteristics such as mental adaptability and executive control
+(Valls-Serrano et al., 2022; Li et al., 2020). These studies show there is a correlational relationship between certain
+psychological characteristics and player performance. This provoked me to research
 if a machine learning model could be used to predict player performance based on the correlation observed in these
 studies.
 
@@ -45,9 +46,9 @@ rank.
 
 \section{Dataset Description}
 This project uses the “Gaming Habits and Psychological Well-Being” dataset. This is an international survey of gaming habits
-and mental characteristics available on the Open Science Framework (OSF) website (cite). The raw CSV it provides has 13,464
-records with 55 columns. The dataset is under the Creative Commons Attribution 4.0 International licence (Cite). This licence
-allows sharing and modification on the condition that proper credit is
+and mental characteristics available on the Open Science Framework (OSF) website (Open Science Framework, n.d.). The raw
+CSV it provides has 13,464 records with 55 columns. The dataset is under the Creative Commons Attribution 4.0 International
+licence (Creative Commons, 2013). This licence allows sharing and modification on the condition that proper credit is
 given.
 
 Only surveyees who reported playing League of Legends were used for this project. The target variables were obtained from the
@@ -70,8 +71,8 @@ section)
 The sample is very likely not representative of the wider League of Legends player population since recruitment for the
 survey was done through online gaming communities. The processed sample has a significantly different player proportion to
 the published rank-distribution estimates. The processed sample has 42\% high rank, while this population makes up around
-10-15\% of the actual player population according to estimates [cite]. This should be noted and is further discussed in the
-limitations
+10-15\% of the actual player population according to estimates (League of Graphs, 2019). This should be noted and is further
+discussed in the limitations
 section
 
 \section{Data Preparation}
@@ -128,10 +129,9 @@ better than this baseline in order to show that the input features gave some pre
 class.
 
 The two learned models that were used in this project were a Linear Support Vector Classifier (SVC) and a decision tree. SVC
-separates classes using a decision boundary(cite). The Decision Tree recursively splits the data into subsets in order to
-follow a flow chart(cite). Both models are supervised machine learning models. These models were selected in order to capture
-linear and non-linear predictor relationships within the
-data.
+separates classes using a decision boundary (Pedregosa et al., 2011). The Decision Tree recursively splits the data into
+subsets in order to follow a flow chart (Pedregosa et al., 2011). Both models are supervised machine learning models. These
+models were selected in order to capture linear and non-linear predictor relationships within the data.
 
 The model settings were selected using five-fold stratified cross-validation on the training data. This process divided the
 data into equal parts with similar class proportionality. Each part was used once for validation while the other parts were
@@ -279,20 +279,27 @@ not the same as in the
 studies
 
 \section{References}
-Cite directly used studies here with harvard method  (mydotlib copy paste)
 
-\noindent Citation 1: \url{https://journals.sagepub.com/doi/full/10.1177/21582440221142728}
+\noindent Creative Commons (2013) \textit{Attribution 4.0 International}. Available at:
+\url{https://creativecommons.org/licenses/by/4.0/} (Accessed: 29 November 2026).
 
-\noindent Citation 2: \href{https://www.sciencedirect.com/science/article/pii/S0001691819303415?%
-casa_token=KhJNmxCAX2EAAAAA:bjhDqgH3he5nb6IgiIZEa1X2GjwV0gbzD0ka2zFKpaeEcyWoJe-If4EYvBnifxrGGqPJRzDw}{%
-\nolinkurl{https://www.sciencedirect.com/science/article/pii/S0001691819303415?}%
-\nolinkurl{casa_token=KhJNmxCAX2EAAAAA:bjhDqgH3he5nb6IgiIZEa1X2GjwV0gbzD0ka2zFKpaeEcyWoJe-If4EYvBnifxrGGqPJRzDw}}
+\noindent League of Graphs (2019) \textit{Rank distribution}. Available at:
+\url{https://www.leagueofgraphs.com/rankings/rank-distribution} (Accessed: 29 November 2026).
 
-\noindent Citation 3: \url{https://osf.io/vnbxk/overview}
+\noindent Li, X., Huang, L., Li, B., Yang, H. and Han, C. (2020) 'Time for a true display of skill: Top players in League of
+Legends have better executive control', \textit{Acta Psychologica}, 204, 103007. doi:
+\url{https://doi.org/10.1016/j.actpsy.2020.103007}.
 
-\noindent Citation 4: \url{https://en.wikipedia.org/wiki/Binary_classification}
+\noindent Open Science Framework (n.d.) \textit{Gaming Habits and Psychological Well-Being dataset}. Available at:
+\url{https://osf.io/vnbxk/overview} (Accessed: 29 November 2026).
 
-\noindent Citation 5: \url{https://www.leagueofgraphs.com/rankings/rank-distribution}
+\noindent Pedregosa, F. et al. (2011) 'Scikit-learn: Machine learning in Python', \textit{Journal of Machine Learning
+Research}, 12, pp. 2825--2830. Available at:
+\url{https://jmlr.org/papers/v12/pedregosa11a.html}.
+
+\noindent Valls-Serrano, C., de Francisco, C., Caballero-Lopez, E. and Caracuel, A. (2022) 'Cognitive flexibility and
+decision making predicts expertise in the MOBA esport, League of Legends', \textit{SAGE Open}, 12(4). doi:
+\url{https://doi.org/10.1177/21582440221142728}.
 
 \section{Assistance Declaration}
 Take assistance declarations from markdown checkpoints
